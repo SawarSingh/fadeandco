@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3ede3;
+  --color-paper-2: #e9e1d3;
+  --color-ink: #17140f;
+  --color-ink-soft: #4a443b;
+  --color-line: #d6ccba;
+  --color-oxblood: #7b2121;
+  --color-oxblood-dark: #5e1818;
+  --color-brass: #a8823f;
+  --color-moss: #3f5a3a;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-oxblood);
+  outline-offset: 2px;
+}
+
+.barber-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-oxblood) 0 10px,
+    var(--color-paper) 10px 20px,
+    var(--color-ink) 20px 30px,
+    var(--color-paper) 30px 40px
+  );
+}
