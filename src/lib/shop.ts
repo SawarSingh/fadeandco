@@ -48,6 +48,11 @@ export const weekdayNames = [
   "Saturday",
 ];
 
+/** Public demo deployments set DEMO_MODE=1 to show that bookings aren't real. */
+export function isDemo() {
+  return process.env.DEMO_MODE === "1";
+}
+
 export function siteUrl() {
   return (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 }

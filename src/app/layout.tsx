@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Link from "next/link";
-import { shop, siteUrl, weekdayNames } from "@/lib/shop";
+import { isDemo, shop, siteUrl, weekdayNames } from "@/lib/shop";
 import "./globals.css";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
@@ -54,6 +54,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh flex flex-col">
         <LocalBusinessSchema />
         <div className="barber-stripe h-1.5" aria-hidden />
+        {isDemo() && (
+          <p className="bg-ink px-5 py-2 text-center text-xs text-paper sm:text-sm">
+            Demo site for a fictional barbershop. Bookings aren&apos;t real and nobody will contact you. Please use a
+            made-up email.
+          </p>
+        )}
         <header className="border-b border-line">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
             <Link href="/" className="font-display text-2xl font-semibold tracking-tight">

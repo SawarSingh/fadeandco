@@ -44,6 +44,9 @@ Shop details (name, address, hours, time zone, booking rules) live in `src/lib/s
 
 ## Deploying
 
-SQLite needs a persistent disk, so deploy to a host with a volume (Railway, Render, Fly.io) and set
-`DB_PATH` to a file on that volume. A serverless host like Vercel would need the data layer moved to a
-hosted database first.
+The `Dockerfile` builds a production image. SQLite needs a persistent disk, so mount a volume at
+`/app/data` (the default `DB_PATH` is `/app/data/fadeandco.db`). The live demo runs on Railway this way.
+
+Set `ADMIN_PASSWORD`, `SESSION_SECRET`, `SITE_URL` and `CRON_SECRET` on the host. `DEMO_MODE=1` shows a
+banner saying bookings aren't real, for public demos. A serverless host like Vercel would need the data
+layer moved to a hosted database first.
